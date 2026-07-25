@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digital Journal</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <h1>📔 Digital Journal</h1>
+  </header>
+
+  <main class="container">
+    <section class="entry-form-section">
+      <h2 id="form-title">New Entry</h2>
+      <form id="entry-form" class="data-form">
+        <input type="hidden" id="entry-id" />
+        <input type="text" id="entry-title" placeholder="Title" required />
+        <select id="entry-mood" required>
+          <option value="Neutral">😐 Neutral</option>
+          <option value="Happy">😄 Happy</option>
+          <option value="Excited">🤩 Excited</option>
+          <option value="Grateful">🙏 Grateful</option>
+          <option value="Sad">😢 Sad</option>
+          <option value="Anxious">😰 Anxious</option>
+          <option value="Angry">😠 Angry</option>
+        </select>
+        <input type="text" id="entry-tags" placeholder="Tags (comma separated)" />
+        <textarea id="entry-content" placeholder="Write your thoughts..." rows="6" required></textarea>
+        <div class="form-actions">
+          <button type="submit">Save Entry</button>
+          <button type="button" id="entry-cancel" class="secondary">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="entries-section">
+      <div class="entries-header">
+        <h2>My Entries</h2>
+        <div class="filters">
+          <input type="text" id="search-box" placeholder="Search entries..." />
+          <select id="mood-filter">
+            <option value="">All Moods</option>
+            <option value="Happy">😄 Happy</option>
+            <option value="Excited">🤩 Excited</option>
+            <option value="Grateful">🙏 Grateful</option>
+            <option value="Neutral">😐 Neutral</option>
+            <option value="Sad">😢 Sad</option>
+            <option value="Anxious">😰 Anxious</option>
+            <option value="Angry">😠 Angry</option>
+          </select>
+        </div>
+      </div>
+      <div id="entries-list" class="entries-list"></div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
